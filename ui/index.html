@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>结绳知识库工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span aria-hidden="true">绳</span><div>结绳工作台<small>社区知识库</small></div></div>
+    <nav aria-label="工作台导航">
+      <button data-page="library" aria-current="page">知识库</button>
+      <button data-page="skill">Skill 工作流</button>
+      <button data-page="updates">版本与更新</button>
+      <button data-page="clients">客户端接入</button>
+    </nav>
+    <p id="sidebar-version">正在读取版本…</p>
+  </aside>
+  <main>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="library" class="page">
+      <p class="eyebrow">本地检索</p><h1>结绳知识库</h1>
+      <p class="intro">查找语言说明、库定义和示例。每条结果可打开原文并查看出处。</p>
+      <form id="search-form" class="search-row">
+        <input id="query" maxlength="200" required placeholder="输入中文符号、SQL 或 GIS" aria-label="知识库搜索">
+        <button class="primary">搜索</button>
+        <div class="search-filters">
+          <input id="platform" maxlength="80" placeholder="平台（可选）" aria-label="目标平台">
+          <input id="language-version" maxlength="80" placeholder="结绳版本（可选）" aria-label="结绳语言版本">
+        </div>
+      </form>
+      <div id="results" class="results" aria-live="polite"></div>
+      <article id="source" class="card" hidden><h2 id="source-title"></h2><p id="source-origin" class="muted"></p><pre id="source-body"></pre></article>
+    </section>
+    <section id="skill" class="page" hidden>
+      <p class="eyebrow">模型工作流</p><h1>Skill 工作流</h1>
+      <p class="intro">这是模型通过 <code>tiecode_skill</code> 读取的当前内容，随知识库更新和回退。</p>
+      <article class="card"><h2 id="skill-version">当前版本</h2><pre id="skill-body">正在读取…</pre></article>
+    </section>
+    <section id="updates" class="page" hidden>
+      <p class="eyebrow">社区发布</p><h1>版本与更新</h1>
+      <div class="card"><h2 id="update-version">正在读取…</h2><p id="update-detail" class="muted"></p></div>
+      <form id="update-form" class="card settings">
+        <label for="release-url">公开发布包 HTTPS 地址</label>
+        <input id="release-url" type="url" placeholder="GitHub Release 附件地址" required>
+        <label for="release-key">发布者 Ed25519 PEM 公钥</label>
+        <textarea id="release-key" rows="5" spellcheck="false" required placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
+        <div class="actions"><button class="primary" type="submit">保存设置</button><button id="update" type="button">下载并更新</button><button id="rollback" type="button">切换到上一版</button></div>
+      </form>
+    </section>
+    <section id="clients" class="page" hidden>
+      <p class="eyebrow">MCP 与插件</p><h1>客户端接入</h1>
+      <p class="intro">三个客户端使用同一个本地运行时。先让客户端的 <code>PATH</code> 能找到 <code>tiecode-kb</code>，再加载插件。下面的命令用于单独联调 MCP；插件安装后无需重复注册。</p>
+      <article class="card"><h2>OpenCode V2</h2><p>插件：<code>dist/plugins/opencode</code></p><pre>opencode mcp add tiecode -- tiecode-kb serve</pre></article>
+      <article class="card"><h2>Codex</h2><p>插件：<code>dist/plugins/codex</code></p><pre>codex mcp add tiecode -- tiecode-kb serve</pre></article>
+      <article class="card"><h2>Claude Code</h2><p>插件：<code>dist/plugins/claude</code></p><pre>claude mcp add --transport stdio tiecode -- tiecode-kb serve</pre></article>
+    </section>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

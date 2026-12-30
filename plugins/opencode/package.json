@@ -1,0 +1,7 @@
+{
+  "name": "opencode-tiecode",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./index.ts", "./tui": "./tui.ts" },
+  "peerDependencies": { "@opencode/plugin": "^2.0.0" }
+}

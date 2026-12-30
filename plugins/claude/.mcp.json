@@ -1,0 +1,3 @@
+{
+  "mcpServers": { "tiecode": { "type": "stdio", "command": "tiecode-kb", "args": ["serve"] } }
+}

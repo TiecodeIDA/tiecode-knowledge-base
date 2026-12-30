@@ -1,0 +1,29 @@
+{
+  "name": "tiecode-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "tiecode-kb": "./bin/tiecode-kb.js"
+  },
+  "scripts": {
+    "ui": "npm run ui:build && cargo run --manifest-path src-tauri/Cargo.toml",
+    "ui:build": "tsc -p ui/tsconfig.json && node scripts/copy-ui.js",
+    "plugins:build": "node scripts/build-plugins.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.4.0",
+    "@lancedb/lancedb": "0.42.1",
+    "@mastra/core": "1.91.0",
+    "@mastra/rag": "2.8.4",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
