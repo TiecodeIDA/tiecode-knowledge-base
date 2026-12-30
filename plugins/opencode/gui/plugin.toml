@@ -1,0 +1,7 @@
+id = "tiecode"
+name = "结绳工作台"
+version = "0.1.0"
+contract = "1.22"
+entry = "init.ts"
+description = "在 OpenCode 中查看本地结绳工具链和知识库状态"
+capabilities = ["process"]

@@ -3,6 +3,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { currentSkill, readSource, search, status } from './store.ts';
+import { compile, compilerStatus } from './compiler.ts';
 
 export async function serve() {
   const server = new McpServer({ name: 'tiecode', version: '0.1.0' });
@@ -31,6 +32,11 @@ export async function serve() {
   server.registerTool('tiecode_read_source', {
     description: '读取检索结果的原文和出处。', inputSchema: { reference: z.string().max(170) }, annotations,
   }, ({ reference }) => report(() => readSource(reference)));
+  server.registerTool('tiecode_compiler_status', { description: '检查本地 tiec、基础库和当前支持的源码版本。', annotations }, () => report(compilerStatus));
+  server.registerTool('tiecode_compile', {
+    description: '使用本地 tiec 检查可信工作区内的 .t 源码；当前支持 Linux / 源码版本 47。仅生成并清理临时 C++ 文件，不运行程序。',
+    inputSchema: { sources: z.array(z.string().min(1).max(500)).min(1).max(16) },
+  }, ({ sources }) => report(() => compile(sources, process.env.TIECODE_WORKSPACE)));
 
   await server.connect(new StdioServerTransport());
 }

@@ -8,4 +8,6 @@ src-tauri/gen/
 *.pem
 *.key
 /corpus.json
+/data/generated/
 /tiecode-release.json
+/.opencode/opencode.jsonc

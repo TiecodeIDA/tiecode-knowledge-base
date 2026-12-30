@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
-import { currentSkill, readSource, reindex, rollback, search, status } from '../src/store.ts';
+import { currentSkill, installUpdate, readSource, reindex, rollback, search, status } from '../src/store.ts';
 import { configureUpdate, signRelease, updateConfiguration, updateFromRelease } from '../src/update.ts';
 
 const [command, ...args] = process.argv.slice(2);
@@ -19,12 +19,24 @@ async function main() {
     case 'skill': return currentSkill();
     case 'rollback': return rollback();
     case 'reindex': return reindex();
+    case 'compiler-status': return (await import('../src/compiler.ts')).compilerStatus();
+    case 'compile': {
+      const result = await (await import('../src/compiler.ts')).compile(args, process.env.TIECODE_WORKSPACE || process.cwd());
+      if (result.status !== 'compiled') process.exitCode = 1;
+      return result;
+    }
     case 'prepare': {
       const [manifest, output] = args;
       if (!manifest || !output) throw new Error('用法：tiecode-kb prepare <语料清单> <输出JSON>');
       const { prepareBundle } = await import('../src/prepare.ts');
       await writeFile(output, await prepareBundle(manifest), { flag: 'wx' });
       return { output };
+    }
+    case 'import-local': {
+      if (args.length !== 1) throw new Error('用法：tiecode-kb import-local <受信的本地语料JSON>');
+      const bytes = await readFile(args[0]);
+      await status();
+      return installUpdate(bytes);
     }
     case 'configure': {
       const [url, publicKey] = args;
@@ -43,7 +55,7 @@ async function main() {
       return { output };
     }
     default:
-      return 'tiecode-kb serve | status | search [--platform 平台] [--language-version 语言版本] <关键词> | read <引用> | skill | reindex | prepare <语料清单> <输出JSON> | configure <HTTPS地址> <公钥文件> | update [本地签名包] | rollback | sign <语料JSON> <私钥文件> <输出文件>';
+      return 'tiecode-kb serve | status | search [--platform 平台] [--language-version 语言版本] <关键词> | read <引用> | skill | compiler-status | compile <项目内.t文件...> | reindex | prepare <语料清单> <输出JSON> | import-local <受信的本地语料JSON> | configure <HTTPS地址> <公钥文件> | update [本地签名包] | rollback | sign <语料JSON> <私钥文件> <输出文件>';
   }
 }
 

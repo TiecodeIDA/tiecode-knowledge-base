@@ -10,6 +10,7 @@
     "ui": "npm run ui:build && cargo run --manifest-path src-tauri/Cargo.toml",
     "ui:build": "tsc -p ui/tsconfig.json && node scripts/copy-ui.js",
     "plugins:build": "node scripts/build-plugins.js",
+    "corpus:android": "node scripts/prepare-androidlib.js",
     "test": "node --test"
   },
   "engines": {

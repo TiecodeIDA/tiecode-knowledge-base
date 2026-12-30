@@ -20,7 +20,10 @@ export default Plugin.define({
     });
     try {
       await ctx.mcp.transform((editor) => {
-        if (!editor.get('tiecode')) editor.set('tiecode', { type: 'local', command: ['tiecode-kb', 'serve'] });
+        const runtime = typeof ctx.options.runtime === 'string' ? ctx.options.runtime : 'tiecode-kb';
+        if (!editor.get('tiecode')) editor.set('tiecode', {
+          type: 'local', command: [runtime, 'serve'], environment: { TIECODE_WORKSPACE: ctx.location.directory },
+        });
       });
     } catch (error) {
       skill.dispose();

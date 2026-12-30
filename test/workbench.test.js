@@ -23,7 +23,7 @@ test('MCP 检索、静态下载、Skill 更新和回退使用同一个知识库'
   });
   try {
     await mcp.connect(transport);
-    assert.equal((await mcp.listTools()).tools.length, 4);
+    assert.ok((await mcp.listTools()).tools.some(({ name }) => name === 'tiecode_compile'));
     const call = async (name, args) => {
       const result = await mcp.callTool({ name, arguments: args });
       assert.ok(!result.isError, JSON.stringify(result));
