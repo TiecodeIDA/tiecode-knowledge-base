@@ -3,5 +3,5 @@
   "checkout": "../../../tiecode-compiler/vendor/Tiecode-AndroidLib",
   "revision": "08ba37cebf9ec99c3722534f6924d09f3eece26f",
   "platform": "android",
-  "sequence": 1
+  "sequence": 2
 }

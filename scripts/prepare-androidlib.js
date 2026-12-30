@@ -112,8 +112,14 @@ for (const [index, { path, title, format }] of metadataFiles.entries()) {
     text: git('show', `${revision}:${path}`) });
 }
 
-const skill = `## 结绳 Android 基本库检索\n\n以 Tiecode-AndroidLib ${library.version}（提交 ${revision}）原文为依据。调用 tiecode_search 时设 platform=android；上游没有声明结绳源码版本，查此库时省略 languageVersion。可搜索类名、成员名或 类名.成员名；用 tiecode_read_source 核对声明、注解、参数及原文行号。缺失 API 时以工程实际依赖为准。当前本地 tiec 检查只支持 Linux，不用于 Android 工程验证。`;
-const bundle = { schema: 1, sequence, version: `androidlib-${library.version}-${revision.slice(0, 7)}`, skill, documents };
+const skill = `## 结绳 Android 基本库工作流
+
+本快照收录 Tiecode-AndroidLib ${library.version}（提交 ${revision}）的 .t 源码及上游元数据。库版本不等于结绳源码版本；上游未声明源码版本。本快照不包含 .tly 布局定义。
+
+1. 从项目配置和依赖确认实际使用的 Android 库版本。调用 tiecode_search 时设 platform=android，省略 languageVersion；即使项目源码版本已知，传入它也会过滤掉此库。优先搜索「类名.成员名」，再分别搜索类名或成员名。
+2. 用命中的 reference 调用 tiecode_read_source。核对包名、类和成员声明、参数、返回值、注解及权限要求；引用时使用原文路径、行号和固定提交。结果摘要可能截断，相关命中也不代表存在所查 API。
+3. 工程依赖版本不一致或索引缺少定义时，查工程实际依赖；布局、控件 ID 和事件绑定参考本工程已有 .tly / .t 文件。使用工程自身的 Android 工具链进行验证；本地 Linux tiec 的 C++ 生成结果不能验证 Android 工程。`;
+const bundle = { schema: 1, sequence, version: `androidlib-${library.version}-${revision.slice(0, 7)}-r${sequence}`, skill, documents };
 const bytes = Buffer.from(JSON.stringify(bundle));
 parseBundle(bytes);
 await mkdir(dirname(output), { recursive: true });

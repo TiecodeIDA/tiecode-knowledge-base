@@ -96,7 +96,7 @@ node bin/tiecode-kb.js import-local data/generated/androidlib.json
 node bin/tiecode-kb.js search --platform android -- '数据库.执行SQL查询语句'
 ```
 
-`data/generated/` 保存可重建的语料包，不提交到 Git。`import-local` 用于经过核对的本机语料，不读取或修改远程发布配置。此语料的本地序号为 `1`；重复导入同一份包不会重复安装，替换当前快照的包需使用更高序号。桌面、CLI 和 MCP 从同一个持久数据目录读取 LanceDB 索引，实际路径可用 `tiecode-kb status` 查看。实际 Android 构建需使用项目自己的工具链。目录与更新约定见 [AGENTS.md](AGENTS.md)。
+`data/generated/` 保存可重建的语料包，不提交到 Git。`import-local` 用于经过核对的本机语料，不读取或修改远程发布配置。序号见[来源清单](data/sources/androidlib.json)，快照版本的 `-rN` 后缀对应序号。本次工作流更新可覆盖序号 `1` 的快照，库版本和原文修订不变。重复导入同一份包不会重复安装，替换当前快照的包需使用更高序号。桌面、CLI 和 MCP 从同一个持久数据目录读取 LanceDB 索引，实际路径可用 `tiecode-kb status` 查看；使用 `tiecode-kb skill` 可查看当前快照的工作流。实际 Android 构建需使用项目自己的工具链。目录与更新约定见 [AGENTS.md](AGENTS.md)。
 
 ### 导入其他资料
 
